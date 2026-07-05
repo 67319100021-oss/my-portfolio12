@@ -1,65 +1,108 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Navbar from "../Components/Navbar";
+import Hero from "../Components/Hero";
+import About from "../Components/About";
+import Skills from "../Components/Skills";
+import Projects from "../Components/Projects";
+
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-slate-50 text-slate-800 antialiased font-sans">
+      {/* แทบข้างบน มีโลโก้วิทยาลัย */}
+      <Navbar />
+
+      {/* 1. Hero Section พร้อมภาพพื้นหลัง ppt.jpg */}
+      <Hero />
+
+      {/* 2. ส่วนข่าวเด่นประจำวิทยาลัย (ข้อมูลจำลองตามข้อกำหนด Frontend) */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <span className="text-sm font-semibold tracking-wider text-blue-600 uppercase">อัปเดตล่าสุด</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 font-display">ข่าวประชาสัมพันธ์</h2>
+          <div className="h-1 w-20 bg-blue-600 mx-auto mt-4 rounded-full"></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Grid แสดงการ์ดข่าว */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {mockNews.map((news) => (
+            <div key={news.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col group">
+
+              {/* ส่วนแสดงรูปภาพข่าวสาร */}
+              <div className="relative overflow-hidden aspect-video bg-slate-200">
+                <div className="absolute top-4 left-4 z-10">
+                  <span className="px-3 py-1 text-xs font-medium bg-blue-600 text-white rounded-full shadow-sm">
+                    {news.category}
+                  </span>
+                </div>
+
+                {/* 🎯 แก้ไขตรงนี้: เปลี่ยนจากกล่องสีเทาเป็นแท็ก img เพื่อดึงรูปมาแสดงผลจริง */}
+                <img
+                  src={news.imageUrl}
+                  alt={news.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => {
+                    // ตัวป้องกันเว็บพัง: หากในโฟลเดอร์ public ยังไม่มีไฟล์รูปภาพนั้นๆ จะดึงภาพ placeholder สวยๆ จาก Unsplash มาแสดงแทนชั่วคราว
+                    e.target.src = "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=80";
+                  }}
+                />
+              </div>
+
+              {/* ส่วนเนื้อหาข่าวสาร */}
+              <div className="p-6 flex flex-col flex-grow">
+                <span className="text-xs text-slate-400 font-medium mb-2">{news.date}</span>
+                <h3 className="text-lg font-bold text-slate-800 line-clamp-2 group-hover:text-blue-600 transition-colors mb-3">
+                  {news.title}
+                </h3>
+                <p className="text-sm text-slate-500 line-clamp-3 mb-4 flex-grow">
+                  {news.content}
+                </p>
+                <button className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors inline-flex items-center gap-1 mt-auto">
+                  อ่านรายละเอียดเพิ่มเติม →
+                </button>
+              </div>
+
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 3. ทางลัดระบบสารสนเทศ (เมนูไอคอนตามโจทย์) */}
+      <Skills />
+
+      {/* 4. ผลงานและนวัตกรรมเด่น */}
+      <Projects />
+
+      {/* 5. About Section (เกี่ยวกับวิทยาลัย) */}
+      <About />
+    </main>
   );
 }
+
+// ข้อมูลจำลองสำหรับทดสอบการแสดงผล (เฟสถัดไปจะเปลี่ยนไปดึงจาก Supabase)
+const mockNews = [
+  {
+    id: 1,
+    title: "เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2569 รอบโควตาพิเศษ",
+    content: "วิทยาลัยพณิชยการธนบุรี เปิดรับสมัครนักศึกษาใหม่ระดับ ปวช. และ ปวส. ผู้ที่สนใจสามารถยื่นเอกสารได้ตั้งแต่วันนี้เป็นต้นไป...",
+    category: "ประชาสัมพันธ์",
+    date: "5 กรกฎาคม 2026",
+    imageUrl: "/GGPS1.jpg",
+  },
+  {
+    id: 2,
+    title: "ประกาศจัดซื้อจัดจ้าง ครุภัณฑ์คอมพิวเตอร์เพื่อการศึกษาจำนวน 40 ชุด",
+    content: "วิทยาลัยมีความประสงค์จะประกวดราคาอิเล็กทรอนิกส์ จัดซื้อครุภัณฑ์ห้องปฏิบัติการคอมพิวเตอร์ประจำคณะบริหารธุรกิจ...",
+    category: "จัดซื้อจัดจ้าง",
+    date: "3 กรกฎาคม 2026",
+    imageUrl: "/CCPU1.jpg",
+  },
+  {
+    id: 3,
+    title: "ยินดีกับนักศึกษาแผนกการบัญชี คว้ารางวัลชนะเลิศการประกวดทักษะวิชาชีพ",
+    content: "ภาพบรรยากาศการแข่งขันและร่วมแสดงความยินดีกับตัวแทนนักศึกษา ที่ได้รับรางวัลชนะเลิศระดับจังหวัดประจำปีนี้...",
+    category: "กิจกรรม",
+    date: "1 กรกฎาคม 2026",
+    imageUrl: "/KKTV.jpg",
+  },
+];
